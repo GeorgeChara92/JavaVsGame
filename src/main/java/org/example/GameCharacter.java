@@ -6,7 +6,7 @@ import java.util.List;
 
 @Entity
 public class GameCharacter {
-    
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
