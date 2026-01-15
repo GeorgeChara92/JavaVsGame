@@ -1,6 +1,6 @@
 package org.example;
 
-public class Slash implements IAttack {
+public class Slash implements IAttack  {
 
     @Override
     public void perform() {

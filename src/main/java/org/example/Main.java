@@ -1,21 +1,73 @@
 package org.example;
 
-import java.util.InputMismatchException;
-import java.util.Scanner;
+import javax.persistence.EntityManager;
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.EntityTransaction;
+import javax.persistence.Persistence;
+import java.util.*;
+
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Scanner userInput = new Scanner(System.in);
-
         IAttack slash = new Slash();
         IAttack fireball = new Fireball();
         IAttack bow = new Bow();
 
-        GameCharacter knight = new GameCharacter(slash, "Knight", 100, 100);
-        GameCharacter wizard = new GameCharacter(fireball, "Merlin", 100, 100);
-        GameCharacter archer = new GameCharacter(bow, "Archer", 100, 100);
+
+        EntityManagerFactory factory =
+                Persistence.createEntityManagerFactory("v1PersistentUnit");
+        EntityManager em = factory.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        tx.begin();
+
+        Attacks a1 = new Attacks(
+                "You cast and throw a fireball!",
+                "Fireball"
+        );
+        em.persist(a1);
+
+        Attacks a2 = new Attacks(
+                "You slash with your sword!",
+                "Slash"
+        );
+        em.persist(a2);
+
+        Attacks a3 = new Attacks(
+                "You fire an arrow using your bow!",
+                "Bow"
+        );
+        em.persist(a3);
+
+        List<Attacks> knightAttacks = List.of(a2);
+        List<Attacks> merlinAttacks = List.of(a1);
+        List<Attacks> archerAttacks = List.of(a3);
+
+
+        GameCharacter c1 = new GameCharacter(
+                "Knight",100,knightAttacks
+        );
+        em.persist(c1);
+
+        GameCharacter c2 = new GameCharacter(
+                "Merlin",100,merlinAttacks
+        );
+        em.persist(c2);
+
+        GameCharacter c3 = new GameCharacter(
+                "Archer",100,archerAttacks
+        );
+        em.persist(c3);
+        tx.commit();
+
+        Scanner userInput = new Scanner(System.in);
+
+
+        GameCharacter knight = new GameCharacter("Knight", slash, 100, 100);
+        GameCharacter wizard = new GameCharacter("Merlin",fireball, 100, 100);
+        GameCharacter archer = new GameCharacter("Archer",bow , 100, 100);
 
         GameCharacter player = null;
 
@@ -90,6 +142,6 @@ public class Main {
         }
 
         System.out.println(player.getName() + " attacks!");
-        player.attack();
+//        player.attack();
     }
 }
